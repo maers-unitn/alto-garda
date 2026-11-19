@@ -34,13 +34,25 @@ benchmark.
 
 ## Repository structure
 
-<!-- TODO (@Fede): replace with the actual folder tree once the code is uploaded -->
+adaptive-pbee-alto-garda/
+├── README.md · CITATION.cff · environment.yml · .gitignore
+├── config/              paths.py (tutti i percorsi, relativi) · README
+├── data/
+│   ├── exposure/
+│   │   ├── real/        solo README (dati reali)
+│   │   ├── example/     LOD0_Randomized_Example · LOD1_Randomized_Example · expected_counts.csv · README
+│   │   └── common/      Comuni · Comuni_reshaped · R_Stations_Voronoi · Stazioni_R0xx_complete · Voronoi_cluster_attributes
+│   ├── hazard/          Microzonation (cMZ) · Vs30 (pMZ) · STIFF_Soil (nMZ) · input/ (MASW, MASW_Voronoi_correct, Stazioni_TNxx_complete, TN_Stations_Voronoi_correct)
+│   ├── vulnerability/   fragility_branch_1..8.csv · fragility_sources.csv · README
+│   └── observed_1976/   riva_damage_losses.csv (Tabella 4) · README
+├── pipeline/            notebook in ordine di lancio (sotto) · README
+├── analysis/matlab/     m11 · m12 · m13 · extras/uncertainty_decomposition.m
+├── tools/               randomize_building_positions_LOD0 / _LOD1
+├── results/{example,paper}/
+|   ├── example/         cartelle di lavoro e risultati attesi
+|   ├── paper/           solo README (questi risultati si possono ottenere solo con i dati reali)
+└── docs/                exposure_harmonization_algorithm.tex/pdf (Algorithm 1a/1b) · README
 
-```
-maers/
-├── ...            # TODO
-└── ...
-```
 
 ## Requirements
 
@@ -54,16 +66,12 @@ maers/
 
 ## Reproducing the results of the paper
 
-<!-- TODO: map each script / config to the corresponding output in the paper -->
-
 | Paper item | Description | Script / configuration |
 |---|---|---|
-| Fig. 5 | PGA fields, nMZ / pMZ / cMZ | `TODO` |
-| Figs. 7–9 | Damage-state maps | `TODO` |
-| Fig. 10, Tables 5–6 | Losses (LoD#0 / LoD#1) | `TODO` |
-| Fig. 11 | Loss exceedance curves per fragility branch | `TODO` |
-| Table 7 | Goodness of fit (z-scores) | `TODO` |
-| Fig. 12 | Resonance susceptibility | `TODO` |
+| Fig. 6 | Attributes donuts chart | 05b_exploratory_plot_fig6.ipynb |
+| Table 5, 6 | Damage and losses results | m11_uncertainty_propagation.m |
+| Table 7 | Goodness of fit (z-scores) | m12_goodness_of_fit.m |
+| Fig. 11 | Loss exceedance curves per fragility branch | m13_loss_curves.m |
 
 Random seeds, number of ground-motion realizations (500 per GMPE) and number of taxonomy
 realizations are set in `TODO`.
