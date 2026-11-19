@@ -67,7 +67,7 @@ adaptive-pbee-alto-garda/
 
 - Python 3.11.9 and the packages of [`environment.yml`](environment.yml)
 - [OpenQuake Engine](https://github.com/gem/oq-engine) **3.20.1** (version used for all results in the paper), installed separately: it is used by steps 01c and 10
-- MATLAB R2024b for `analysis/matlab/` (`m12_goodness_of_fit.m` also needs the Statistics and Machine Learning Toolbox)
+- MATLAB R2024b for `analysis/matlab/` (no toolbox is needed)
 - QGIS 3.34 LTR (Prizren) for the manual steps (Voronoi polygons, correction of the footprints)
 
 Installation of the Python environment:
@@ -108,7 +108,7 @@ All the paths are relative to the root of the repository (the folder in which it
 - `EXPOSURE_SOURCE = "example"` (default) uses the example building database; `"real"` uses the real one. The two options write in separate working folders, `results/example/` and `results/paper/`, so that one never overwrites the other. The results obtained with the example building database are not those of the article.
 - Everything the pipeline generates is written in the working folder `results/<example|paper>/`: the folder tree of the OpenQuake runs (`Damage_Scenario_Calculator_SDC/SantaLucia_1976/<hazard>/<exposure>/INPUT_Branch*/...`), the shapefiles of the fixed parameters, the occupancy table and the outputs of the MATLAB analysis (see [`results/README.md`](results/README.md)). The folder `Damage_Scenario_Calculator_SDC/` is not versioned (thousands of files, see `.gitignore`).
 - The only file written outside `results/` is `data/hazard/Hazard_calculation_ids.csv` (step 01c), which depends on the local OpenQuake database.
-- The MATLAB codes have the same switch at the top of each file (`RESULTS_SOURCE = 'example'` or `'paper'`): it must match `EXPOSURE_SOURCE`.
+- The MATLAB codes have the same switch at the top of each file (`RESULTS_SOURCE = 'example'` or `'paper'`): it must match `EXPOSURE_SOURCE`. It also chooses the number of buildings and the total value of each exposure scenario (lists `TOTAL_BUILDINGS` and `TOTAL_VALUE`), which are different for the real and for the example building database.
 - The OpenQuake executable (`oq`) is found automatically if it is on the `PATH` or in the default folder of the Windows installer; otherwise set `OQ_EXE` in `config/paths.py`.
 
 ## How to run
@@ -116,6 +116,7 @@ All the paths are relative to the root of the repository (the folder in which it
 1. Install the requirements and check `config/paths.py`.
 2. Run the steps of `pipeline/` in the order of the table below. The notebooks are opened with JupyterLab using the kernel of the `adaptive-pbee` environment; `01c_run_hazard.py` is run from a terminal (`python pipeline/01c_run_hazard.py`).
 3. Step 03 processes in a single run all the exposure scenarios (the shapefile of each one is saved for every hazard scenario). Steps 06, 07, 08 and 10 process in a single run all the combinations of hazard scenario, exposure scenario and branch, and steps 09a–09h (one notebook per branch) all the combinations of hazard scenario and exposure scenario: the lists `hazard_scenarios`, `exposure_scenarios` and `branches` are at the top of each notebook and can be shortened to process only a part.
+4. Run `m11`, `m12` and `m13` of `analysis/matlab/` once each: every code processes in a single run all the combinations of hazard scenario and exposure scenario (lists `HAZARD_SCENARIOS` and `EXPOSURE_SCENARIOS` at the top of the file; `m12` only the two scenarios of Riva del Garda). `m12` needs the outputs of `m11`.
 
 | Step | File | What it does |
 |---|---|---|
