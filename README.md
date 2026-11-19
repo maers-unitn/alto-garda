@@ -7,7 +7,7 @@
 > Still to be added: the DSM and DTM rasters of step 00 (real data only).
 
 <p align="center">
-  <img src="docs/figures/pbee-framework.png" alt="Adaptive PBEE workflow: hazard with microzonation, multi-level exposure and fragility logic tree, scenario risk assessment in OpenQuake" width="850">
+  <img src="docs/pbee-framework.png" alt="Adaptive PBEE workflow: hazard with microzonation, multi-level exposure and fragility logic tree, scenario risk assessment in OpenQuake" width="850">
 </p>
 
 ## Overview
