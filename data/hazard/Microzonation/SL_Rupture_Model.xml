@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<nrml xmlns:gml="http://www.opengis.net/gml" xmlns="http://openquake.org/xmlns/nrml/0.4">
+    <singlePlaneRupture>
+        <magnitude>4.3</magnitude>
+        <rake>85</rake>
+        <hypocenter lat="45.900" lon="10.767" depth="6"/>
+        <planarSurface strike="235" dip="30">
+            <topLeft lon="10.77919" lat="45.89851" depth="16.60921"/>
+            <topRight lon="10.76484" lat="45.89152" depth="16.60921"/>
+            <bottomLeft lon="10.76916" lat="45.90848" depth="17.39079"/>
+            <bottomRight lon="10.75481" lat="45.90149" depth="17.39079"/>
+        </planarSurface>
+    </singlePlaneRupture>
+</nrml>
