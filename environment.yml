@@ -1,0 +1,17 @@
+# Python environment of the notebooks in pipeline/ and tools/ (the versions of the packages other than Python are not pinned)
+# OpenQuake Engine (3.20.1) is installed separately and is used by 01c and 10: https://github.com/gem/oq-engine
+name: adaptive-pbee
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11.9
+  - numpy
+  - pandas
+  - geopandas
+  - shapely>=2.0
+  - matplotlib
+  - rasterio        # only for 00_data_fusion_footprints.ipynb
+  - openpyxl        # Excel files of steps 07-09
+  - ipython
+  - jupyterlab
+  - ipykernel
