@@ -115,7 +115,7 @@ All the paths are relative to the root of the repository (the folder in which it
 
 1. Install the requirements and check `config/paths.py`.
 2. Run the steps of `pipeline/` in the order of the table below. The notebooks are opened with JupyterLab using the kernel of the `adaptive-pbee` environment; `01c_run_hazard.py` is run from a terminal (`python pipeline/01c_run_hazard.py`).
-3. Step 03 works on one exposure scenario at a time: set `exposure_scenario` at the top of the notebook and repeat for each one. Steps 06, 07, 08 and 10 process in a single run all the combinations of hazard scenario, exposure scenario and branch, and steps 09a–09h (one notebook per branch) all the combinations of hazard scenario and exposure scenario: the lists `hazard_scenarios`, `exposure_scenarios` and `branches` are at the top of each notebook and can be shortened to process only a part.
+3. Step 03 processes in a single run all the exposure scenarios (the shapefile of each one is saved for every hazard scenario). Steps 06, 07, 08 and 10 process in a single run all the combinations of hazard scenario, exposure scenario and branch, and steps 09a–09h (one notebook per branch) all the combinations of hazard scenario and exposure scenario: the lists `hazard_scenarios`, `exposure_scenarios` and `branches` are at the top of each notebook and can be shortened to process only a part.
 
 | Step | File | What it does |
 |---|---|---|
@@ -124,7 +124,7 @@ All the paths are relative to the root of the repository (the folder in which it
 | 01b | `01b_site_model_Vs30.ipynb` | site model of pMZ (grid of 200 m with the Vs30 of the MASW points) |
 | 01c | `01c_run_hazard.py` | runs the three hazard calculations with OpenQuake and writes `data/hazard/Hazard_calculation_ids.csv` |
 | 02 | `02_setup_folders.ipynb` | creates the folders of all the risk runs (hazard × exposure × 8 branches × 20 runs) with `job_risk.ini` and `Exposure_model.xml` |
-| 03 | `03_assign_fixed_parameters.ipynb` | fixed parameters of the buildings of one exposure scenario |
+| 03 | `03_assign_fixed_parameters.ipynb` | fixed parameters of the buildings of all the exposure scenarios |
 | 04 | `04_calculate_occupancy.ipynb` | occupancy density (persons/m²) by use and period, computed once on the `All_LoD0` shapefile of step 03 |
 | 05a, 05b | `05a_…`, `05b_…` | exploratory plots and Fig. 6 (optional) |
 | 06 | `06_sample_latent_attributes.ipynb` | samples the uncertain attributes (material, LLRS) of each run and assigns the number of occupants |
