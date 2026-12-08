@@ -174,7 +174,8 @@ GitHub's **"Cite this repository"** button (top right) generates the citation fr
 > Ugolini, F., Nardin, C., Broccardo, M. *Advancing regional seismic risk assessment
 > through adaptive, multi-level data integration and uncertainty quantification:
 > Application to Alto Garda, Italy.* Manuscript under review, International Journal of
-> Disaster Risk Reduction.
+> Disaster Risk Reduction. Volume 147, 2026, 106593, ISSN 2212-4209,
+> https://doi.org/10.1016/j.ijdrr.2026.106593.
 
 ## License
 
