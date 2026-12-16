@@ -1,11 +1,5 @@
 # MAERS — Adaptive, multi-level regional seismic risk assessment
 
-> **Status:** this repository accompanies a manuscript currently **under review** at the
-> *International Journal of Disaster Risk Reduction*. Code and results may change during
-> the revision process. The citation below will be updated upon publication.
->
-> Still to be added: the DSM and DTM rasters of step 00 (real data only).
-
 <p align="center">
   <img src="docs/pbee-framework.png" alt="Adaptive PBEE workflow: hazard with microzonation, multi-level exposure and fragility logic tree, scenario risk assessment in OpenQuake" width="850">
 </p>
